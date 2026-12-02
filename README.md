@@ -1,9 +1,9 @@
 # i2b2-OMOP-transform
 
-## dotnet build AllOfUs_Mart/.sqlproj
+Build SQL Project:
 
-## sqlpackage /Action:Publish `
-##  /SourceFile:"bin\Debug\AllOfUs_Mart.dacpac" `
-##  /TargetConnectionString:"Server=YOUR_SERVER;Database=AllOfUs_Mart_Dev Integrated Security=true;" `
-##  /p:DropObjectsNotInSource=false `
-##  /p:BlockOnPossibleDataLoss=true
+dotnet build AllOfUs_Mart/.sqlproj
+
+Deploy SQL Project:
+
+sqlpackage /Action:Publish /SourceFile:"bin\Debug\AllOfUs_Mart.dacpac" /TargetConnectionString:"Server=YOUR_SERVER;Database=AllOfUs_Dev Integrated Security=true;" /p:DropObjectsNotInSource=false /p:BlockOnPossibleDataLoss=true
