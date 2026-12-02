@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.Build.Sql/2.0.0">
+
+  <PropertyGroup>
+    <Name>AllOfUs_Mart</Name>
+    <DSP>Microsoft.Data.Tools.Schema.Sql.Sql160DatabaseSchemaProvider</DSP>
+    <ModelCollation>1033, CI</ModelCollation>
+    
+    <!-- Target platform - Sql160 is SQL Server 2019/2022 -->
+    <TargetDatabaseEngineVersion>Sql160</TargetDatabaseEngineVersion>
+    
+    <!-- Optional but recommended -->
+    <TreatTSqlWarningsAsErrors>False</TreatTSqlWarningsAsErrors>
+    <SqlCommandVariableValues>
+      <!-- Define any SQLCMD variables here if needed -->
+    </SqlCommandVariableValues>
+  </PropertyGroup>
+
+  <!-- Include your SQL files -->
+  <ItemGroup>
+    <Build Include="Stored Procedures\*.sql" />
+    <Build Include="Tables\*.sql" />
+    <Build Include="Views\*.sql" />
+  </ItemGroup>
+
+</Project>
