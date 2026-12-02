@@ -1,0 +1,68 @@
+{
+  "format": 1,
+  "restore": {
+    "C:\\Users\\jdk37\\git\\i2b2-OMOP-transform\\AllOfUs_Mart\\AllOfUs_Mart.sqlproj": {}
+  },
+  "projects": {
+    "C:\\Users\\jdk37\\git\\i2b2-OMOP-transform\\AllOfUs_Mart\\AllOfUs_Mart.sqlproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\jdk37\\git\\i2b2-OMOP-transform\\AllOfUs_Mart\\AllOfUs_Mart.sqlproj",
+        "projectName": "AllOfUs_Mart",
+        "projectPath": "C:\\Users\\jdk37\\git\\i2b2-OMOP-transform\\AllOfUs_Mart\\AllOfUs_Mart.sqlproj",
+        "packagesPath": "C:\\Users\\jdk37\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\jdk37\\git\\i2b2-OMOP-transform\\AllOfUs_Mart\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\jdk37\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config"
+        ],
+        "originalTargetFrameworks": [
+          "netstandard2.1"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "netstandard2.1": {
+            "framework": "netstandard2.1",
+            "targetAlias": "netstandard2.1",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "noWarn": [
+            "NU5128"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "11.0.100"
+      },
+      "frameworks": {
+        "netstandard2.1": {
+          "framework": "netstandard2.1",
+          "targetAlias": "netstandard2.1",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100\\RuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}
