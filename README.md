@@ -5,4 +5,5 @@
 ## sqlpackage /Action:Publish `
 ##  /SourceFile:"bin\Debug\AllOfUs_Mart.dacpac" `
 ##  /TargetConnectionString:"Server=YOUR_SERVER;Database=AllOfUs_Mart_Dev Integrated Security=true;" `
-##  /p:BlockOnPossibleDataLoss=false
+##  /p:DropObjectsNotInSource=false `
+##  /p:BlockOnPossibleDataLoss=true
