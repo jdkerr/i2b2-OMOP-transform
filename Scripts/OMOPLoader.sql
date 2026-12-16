@@ -1,4 +1,12 @@
-CREATE OR ALTER procedure [dbo].[OMOPloader] @xnum INT=0
+GO
+----------------------------------------------------------------------------------------------------------------------------------------
+-- 12. Load Program
+-- If you pass a value >0 , OMOP prep is called to build the patient list
+----------------------------------------------------------------------------------------------------------------------------------------
+IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'OMOPloader') AND type in (N'P', N'PC')) DROP PROCEDURE OMOPloader
+go
+
+create procedure OMOPloader @xnum INT=0
 as
 begin
 
@@ -22,6 +30,9 @@ RAISERROR('OMOPcare_site %s', 0, 1,@FLAG) WITH NOWAIT;
 exec OMOPencounter
 set @FLAG=cast(getdate() as varchar(30))
 RAISERROR('OMOPencounter %s', 0, 1,@FLAG) WITH NOWAIT;
+exec OMOPencounter_secondary
+set @FLAG=cast(getdate() as varchar(30))
+RAISERROR('OMOPencounter_secondary %s', 0, 1,@FLAG) WITH NOWAIT;
 exec OMOPobservationperiod
 set @FLAG=cast(getdate() as varchar(30))
 RAISERROR('OMOPobservationperiod %s', 0, 1,@FLAG) WITH NOWAIT;
@@ -43,11 +54,6 @@ RAISERROR('OMOPprocedure %s', 0, 1,@FLAG) WITH NOWAIT;
 exec OMOPprocedure_secondary -- Add procedures as specified by OMOP to all the non-procedure tables
 set @FLAG=cast(getdate() as varchar(30))
 RAISERROR('OMOPprocedure_secondary %s', 0, 1,@FLAG) WITH NOWAIT;
---Added by Ana Holzbach, 4/10/2204
---records from observation_fact to visit_occurrence/visit_detail
-exec OMOPencounter_secondary 
-set @FLAG=cast(getdate() as varchar(30))
-RAISERROR('OMOPencounter_secondary %s', 0, 1,@FLAG) WITH NOWAIT;
 exec OMOPera
 set @FLAG=cast(getdate() as varchar(30))
 RAISERROR('OMOPera %s', 0, 1,@FLAG) WITH NOWAIT;
@@ -57,3 +63,4 @@ RAISERROR('OMOPdeath %s', 0, 1,@FLAG) WITH NOWAIT;
 --exec OMOPreport
 
 end
+go

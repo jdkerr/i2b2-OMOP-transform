@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.Build.Sql/2.0.0">
 
   <PropertyGroup>
-    <Name>AllOfUs_Mart</Name>
+    <Name>i2b2-OMOP</Name>
     <DSP>Microsoft.Data.Tools.Schema.Sql.Sql160DatabaseSchemaProvider</DSP>
     <ModelCollation>1033, CI</ModelCollation>
     <TargetDatabaseEngineVersion>Sql160</TargetDatabaseEngineVersion>
@@ -9,9 +9,10 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- Run setup script after main schema deployment -->
-    <PostDeploy Include="PostDeploy\*.sql" />
-    <None Include="Scripts\*.sql" />
+    <Build Remove="Scripts\**\*.sql" />
+    <None Include="Scripts\**\*.sql" />
+    <!-- Run setup scripts after main schema deployment -->
+    <PostDeploy Include="Scripts\ScriptLoader.sql" />
   </ItemGroup>
 
 </Project>
