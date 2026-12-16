@@ -61,6 +61,8 @@ INSERT INTO [dbo].[PMN_LabNormal]([LAB_NAME], [NORM_RANGE_LOW], [NORM_MODIFIER_L
 VALUES('LAB_NAME:TROP_T_QN', '0', 'GE', '0.09', 'LE')
 GO
 
+PRINT N'- Populating condition_occurrence_id';
+GO
 
 IF EXISTS (SELECT * FROM sys.key_constraints WHERE name = 'xpk_condition_occurrence' AND parent_object_id = OBJECT_ID('condition_occurrence'))
     Alter table condition_occurrence DROP constraint xpk_condition_occurrence
@@ -73,6 +75,8 @@ Alter Table condition_occurrence
 Add condition_occurrence_id Int Identity(1, 1)
 Go
 
+PRINT N'- Populating procedure_occurrence_id';
+GO
 
 IF EXISTS (SELECT * FROM sys.key_constraints WHERE name = 'xpk_procedure_occurrence' AND parent_object_id = OBJECT_ID('procedure_occurrence'))
     Alter table procedure_occurrence DROP constraint xpk_procedure_occurrence
@@ -85,6 +89,9 @@ Alter Table procedure_occurrence
 Add procedure_occurrence_id Int Identity(1, 1)
 Go
 
+PRINT N'- Populating measurement_id';
+GO
+
 IF EXISTS (SELECT * FROM sys.key_constraints WHERE name = 'xpk_measurement' AND parent_object_id = OBJECT_ID('measurement'))
     Alter table measurement DROP constraint xpk_measurement
 Go
@@ -95,6 +102,9 @@ Go
 Alter Table measurement
 Add measurement_id Int Identity(1, 1)
 Go
+
+PRINT N'- Populating drug_exposure_id';
+GO
 
 IF EXISTS (SELECT * FROM sys.key_constraints WHERE name = 'xpk_drug_exposure' AND parent_object_id = OBJECT_ID('drug_exposure'))
     Alter table drug_exposure DROP constraint xpk_drug_exposure
@@ -107,6 +117,9 @@ Alter Table drug_exposure
 Add drug_exposure_id Int Identity(1, 1)
 Go
 
+PRINT N'- Populating observation_period_id';
+GO
+
 IF EXISTS (SELECT * FROM sys.key_constraints WHERE name = 'xpk_observation_period' AND parent_object_id = OBJECT_ID('observation_period'))
     Alter table observation_period DROP constraint xpk_observation_period
 Go
@@ -117,6 +130,9 @@ Go
 Alter Table observation_period
 Add observation_period_id Int Identity(1, 1)
 Go
+
+PRINT N'- Populating observation_id';
+GO
 
 IF COL_LENGTH('observation_period', 'observation_period_start_date') IS NOT NULL
     ALTER TABLE [dbo].[observation_period] ALTER COLUMN [observation_period_start_date] datetime NULL
@@ -138,6 +154,8 @@ Alter Table observation
 Add observation_id BigInt Identity(1, 1)
 Go
 
+PRINT N'- Populating care_site_id';
+GO
 -- todo: I should recreate these constraints or ask users to rerun the omop constraint script
 IF OBJECT_ID('fpk_person_care_site', 'F') IS NOT NULL
     ALTER TABLE person DROP CONSTRAINT fpk_person_care_site
