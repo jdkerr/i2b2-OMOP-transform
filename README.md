@@ -1,9 +1,5 @@
 # i2b2-OMOP-transform
 
-## Build SQL Project:
-
-dotnet build i2b2-OMOP.sqlproj
-
 ## Install sqlpackage (once):
 
 dotnet tool install -g microsoft.sqlpackage
@@ -16,6 +12,10 @@ notepad $PROFILE
 
 ### Add this line to the opened file and save
 Set-Alias sqlpackage "C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\Extensions\Microsoft\SQLDB\DAC\SqlPackage.exe"
+
+## Build SQL Project:
+
+dotnet build i2b2-OMOP.sqlproj
 
 ## Deploy SQL Project:
 
