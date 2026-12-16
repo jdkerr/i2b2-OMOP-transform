@@ -28,7 +28,7 @@ sqlpackage /Action:Publish `
 
 ### AllOfUs_Test
 
-sqlpackage /Action:Publish `                                    
+sqlpackage /Action:Publish `
    /SourceFile:".\bin\Debug\i2b2-OMOP.dacpac" `
    /TargetConnectionString:"Server=MGBSQL0055.partners.org;Database=AllOfUs_Test;Integrated Security=true;Encrypt=True;TrustServerCertificate=True;" `
    /p:DropObjectsNotInSource=false `
